@@ -215,15 +215,15 @@ float GetDist(vec3 p){
         d = smin(d, sd, 0.25);
     }
     float wall = sdBox(p, vec3(1.0)); // Example wall distance function, adjust as needed
-    float ufloormod = floor(u_modifier);
-    if(ufloormod == 0.0){
+   
+    if(u_modifier == 0.0){
         d += (cnoise(p) * rand1( 17.13 + u_yJitterSeed * 3.71) +  u_yJitterAmt);
     }
-    if(ufloormod == 1.0){
-        d += (cnoise(p) * rand1( 17.13 + u_yJitterSeed * 3.71) +  u_yJitterAmt)+wall;
+    if(u_modifier == 1.0){
+        d += (cnoise(p) * rand1( 17.13 + u_yJitterSeed * 8.71) +  u_yJitterAmt)-(cnoise(p)* rand1( 1111.13 - u_yJitterSeed * 12.231) );
     }
-    if(ufloormod == 2.0){
-    d += (cnoise(p) * rand1( 17.13 + u_yJitterSeed * 3.71) +  u_yJitterAmt)/wall;
+    if(u_modifier == 2.0){
+    d += (cnoise(p) * rand1( 17.13 + u_yJitterSeed * 3.71) +  u_yJitterAmt*9.)/wall;
     }
 
     return d;

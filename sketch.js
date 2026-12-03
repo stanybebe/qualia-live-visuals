@@ -103,6 +103,7 @@ function draw() {
 
   // send to shader
   var mapccBrightness = map(ccA,0, 1, 0., 3.);
+  myShader.setUniform("u_modifier", modifier);
   myShader.setUniform("u_brightness", mapccBrightness);
 myShader.setUniform("u_brightness", mapccBrightness);
   myShader.setUniform("u_lightPulse", lightPulse);
@@ -361,7 +362,7 @@ function gfxStates(note) {
       lightz = .0;
       modifier = 0.0;
       break;
-//green
+//gray
     case 65:
       lightTarget = max(lightTarget, 0.4 + 1.8);
       ringTarget = map(1, 0, 1, 0.05, .4, true);  // high vel = tight, low = spread
@@ -374,26 +375,26 @@ function gfxStates(note) {
       size = .002;
       speed = .8;
       lightx = 0.0;
-      lighty = 0.0;
+      lighty = -10.0;
       lightz = -10.0;
-      modifier = 1.0;
+      modifier = 2.0;
       break;
   
       case 66:
       lightTarget = max(lightTarget, 0.4 + 1.8);
       ringTarget = map(1, 0, 1, 0.05, .4, true);  // high vel = tight, low = spread
-      yJitterTarget = map(1, 0, 1, 0.00001, 3.2, true);
-      yJitterSeed = random(10000.0);
-      red = .0;
-      green = .9;
-      blue = .2;
-      count = 13;
-      size = .002;
-      speed = .8;
+      yJitterTarget = map(1, 0, 1, 0.1, .2, true);
+      yJitterSeed = random(100.0);
+      red = .3;
+      green = .3;
+      blue = .3;
+      count = 7;
+      size = 2.2;
+      speed = 3.8;
       lightx = 0.0;
-      lighty = 0.0;
-      lightz = -10.0;
-      modifier = 2.0;
+      lighty = -10.0;
+      lightz = 10.0;
+      modifier = 1.0;
       break;
   }
 }
